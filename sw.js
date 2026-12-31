@@ -1,4 +1,4 @@
-const CACHE_NAME = 'formready-v1.1.0';
+const CACHE_NAME = 'formready-v1.2.0';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -10,6 +10,7 @@ const CORE_ASSETS = [
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
+  './icons/og-preview.png',
   './icons/favicon.png'
 ];
 

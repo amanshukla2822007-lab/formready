@@ -1061,6 +1061,129 @@ input[type="range"] {
   overflow: hidden;
 }
 
+/* Viral Share Banner */
+.viral-card {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 18px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.viral-copy h3 {
+  margin: 0 0 2px;
+  font-size: 0.94rem;
+  font-weight: 800;
+}
+
+.viral-copy p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 999px;
+  background: #15803d;
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.16s ease, transform 0.12s ease;
+}
+
+.btn-whatsapp:hover {
+  background: #166534;
+}
+
+.btn-whatsapp:active {
+  transform: scale(0.97);
+}
+
+/* SEO Size Reference & FAQ */
+.seo-section {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.seo-section h3 {
+  margin: 0 0 10px;
+  font-size: 0.96rem;
+  font-weight: 800;
+}
+
+.size-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.size-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  min-width: 440px;
+}
+
+.size-table th,
+.size-table td {
+  padding: 9px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.size-table th {
+  background: var(--bg-subtle);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.size-table tr:last-child td {
+  border-bottom: none;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.faq-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  padding: 10px 13px;
+}
+
+.faq-item summary {
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.faq-item p {
+  margin: 8px 0 0;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
 .hidden {
   display: none !important;
 }

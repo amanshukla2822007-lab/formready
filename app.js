@@ -449,6 +449,19 @@
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1500);
     showToast(t('toastDownloaded'));
+    // Gently highlight the WhatsApp share banner right after a successful download
+    const vc = document.querySelector('.viral-card');
+    if (vc) {
+      vc.style.borderColor = 'var(--success)';
+      setTimeout(() => { vc.style.borderColor = ''; }, 3000);
+    }
+    const waBtn = $('whatsappShareBtn');
+    if (waBtn) {
+      const msg = lang === 'hi'
+        ? 'मैंने अभी FormReady से 2 सेकंड में अपनी फॉर्म फोटो/PDF सही KB में बना ली — 100% फ्री, ऑफलाइन और बिना किसी अपलोड के! तुम भी ट्राई करो: https://amanshukla2822007-lab.github.io/formready/'
+        : 'I just resized my exam photo/PDF to exact KB in 2 seconds using FormReady — 100% free, offline & private (no upload)! Try it: https://amanshukla2822007-lab.github.io/formready/';
+      waBtn.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+    }
   }
 
   function attachDropzone(zoneId, inputId, onFiles) {
