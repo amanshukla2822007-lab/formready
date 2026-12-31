@@ -1,60 +1,60 @@
-/* FormReady — Design System & Responsive Styles */
+/* FormReady — Clean Material Utility Design System */
 :root {
-  --bg: hsl(210 25% 96%);
-  --bg-subtle: hsl(210 22% 93%);
+  --bg: hsl(216 20% 96%);
+  --bg-subtle: hsl(216 18% 92%);
   --surface: hsl(0 0% 100%);
   --surface-elevated: hsl(0 0% 100%);
-  --border: hsl(214 20% 87%);
-  --border-strong: hsl(214 18% 76%);
-  --text: hsl(220 35% 14%);
-  --text-muted: hsl(215 16% 42%);
-  --text-soft: hsl(215 14% 55%);
-  --primary: hsl(175 77% 26%);
-  --primary-hover: hsl(175 77% 21%);
-  --primary-soft: hsl(172 60% 94%);
+  --border: hsl(214 16% 86%);
+  --border-strong: hsl(214 14% 74%);
+  --text: hsl(216 24% 15%);
+  --text-muted: hsl(215 13% 40%);
+  --text-soft: hsl(215 12% 52%);
+  --primary: hsl(212 80% 42%);
+  --primary-hover: hsl(212 82% 36%);
+  --primary-soft: hsl(212 85% 94%);
   --primary-ink: hsl(0 0% 100%);
-  --accent: hsl(34 92% 44%);
+  --accent: hsl(34 90% 44%);
   --accent-soft: hsl(38 92% 94%);
-  --success: hsl(152 69% 31%);
-  --success-soft: hsl(149 65% 93%);
-  --warning: hsl(32 90% 42%);
-  --warning-soft: hsl(38 95% 93%);
+  --success: hsl(124 46% 34%);
+  --success-soft: hsl(124 42% 93%);
+  --warning: hsl(28 96% 44%);
+  --warning-soft: hsl(36 95% 93%);
   --danger: hsl(0 72% 48%);
   --danger-soft: hsl(0 80% 95%);
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-  --shadow-md: 0 6px 20px -6px rgba(15, 23, 42, 0.09), 0 2px 6px -2px rgba(15, 23, 42, 0.05);
-  --radius-sm: 10px;
-  --radius-md: 14px;
-  --radius-lg: 18px;
-  --font-sans: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 12px -4px rgba(15, 23, 42, 0.09);
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --font-sans: 'Plus Jakarta Sans', 'Noto Sans Devanagari', Roboto, system-ui, -apple-system, sans-serif;
   --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: hsl(216 28% 10%);
-    --bg-subtle: hsl(216 24% 14%);
-    --surface: hsl(216 24% 13%);
-    --surface-elevated: hsl(216 24% 16%);
-    --border: hsl(216 18% 23%);
-    --border-strong: hsl(216 16% 34%);
-    --text: hsl(210 25% 95%);
-    --text-muted: hsl(214 16% 70%);
-    --text-soft: hsl(214 12% 55%);
-    --primary: hsl(172 66% 42%);
-    --primary-hover: hsl(172 66% 48%);
-    --primary-soft: hsl(175 45% 18%);
+    --bg: hsl(216 20% 9%);
+    --bg-subtle: hsl(216 18% 13%);
+    --surface: hsl(216 18% 12%);
+    --surface-elevated: hsl(216 18% 15%);
+    --border: hsl(216 14% 22%);
+    --border-strong: hsl(216 12% 32%);
+    --text: hsl(210 20% 94%);
+    --text-muted: hsl(214 12% 68%);
+    --text-soft: hsl(214 10% 54%);
+    --primary: hsl(210 85% 58%);
+    --primary-hover: hsl(210 88% 64%);
+    --primary-soft: hsl(212 42% 18%);
     --primary-ink: hsl(216 32% 8%);
     --accent: hsl(38 92% 56%);
     --accent-soft: hsl(36 45% 18%);
-    --success: hsl(152 60% 48%);
-    --success-soft: hsl(152 40% 17%);
+    --success: hsl(130 50% 48%);
+    --success-soft: hsl(130 34% 17%);
     --warning: hsl(36 92% 56%);
     --warning-soft: hsl(34 45% 18%);
     --danger: hsl(0 78% 64%);
     --danger-soft: hsl(0 45% 19%);
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
-    --shadow-md: 0 10px 26px -8px rgba(0, 0, 0, 0.45);
+    --shadow-md: 0 6px 16px -6px rgba(0, 0, 0, 0.45);
   }
 }
 
@@ -68,7 +68,7 @@ html, body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
-  line-height: 1.5;
+  line-height: 1.48;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
@@ -97,25 +97,30 @@ img, canvas, svg {
   border: 0;
 }
 
-/* Header */
+/* Header — Crisp Solid Blue Bar (Where is My Train style) */
 .app-header {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: color-mix(in srgb, var(--surface) 88%, transparent);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--border);
+  background: hsl(212 80% 42%);
+  color: #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
+}
+
+@media (prefers-color-scheme: dark) {
+  .app-header {
+    background: hsl(214 55% 22%);
+  }
 }
 
 .header-inner {
-  max-width: 1080px;
+  max-width: 960px;
   margin: 0 auto;
-  padding: 12px 16px;
+  padding: 10px 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
 }
 
 .brand {
@@ -126,25 +131,26 @@ img, canvas, svg {
 }
 
 .brand-icon {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  box-shadow: var(--shadow-sm);
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
   flex-shrink: 0;
 }
 
 .brand-title {
   margin: 0;
-  font-size: 1.125rem;
-  font-weight: 800;
-  letter-spacing: -0.025em;
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
   line-height: 1.15;
+  color: #ffffff;
 }
 
 .brand-sub {
   margin: 0;
-  font-size: 0.72rem;
-  color: var(--text-muted);
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.84);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -153,55 +159,55 @@ img, canvas, svg {
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   flex-shrink: 0;
 }
 
 .lang-toggle {
   display: inline-flex;
   align-items: center;
-  background: var(--bg-subtle);
-  border: 1px solid var(--border);
-  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 6px;
   padding: 2px;
 }
 
 .lang-btn {
   border: none;
   background: transparent;
-  padding: 5px 10px;
-  border-radius: 999px;
-  font-size: 0.76rem;
+  padding: 4px 9px;
+  border-radius: 4px;
+  font-size: 0.74rem;
   font-weight: 700;
-  color: var(--text-muted);
-  transition: background 0.18s ease, color 0.18s ease;
+  color: rgba(255, 255, 255, 0.88);
+  transition: background 0.15s ease, color 0.15s ease;
 }
 
 .lang-btn.active {
-  background: var(--surface);
-  color: var(--primary);
-  box-shadow: var(--shadow-sm);
+  background: #ffffff;
+  color: hsl(212 80% 38%);
 }
 
 .icon-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  height: 34px;
-  padding: 0 11px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text);
-  font-size: 0.78rem;
+  gap: 5px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 0.76rem;
   font-weight: 600;
-  transition: border-color 0.18s ease, background 0.18s ease, transform 0.12s ease;
+  transition: background 0.15s ease, transform 0.1s ease;
 }
 
 .icon-btn:hover {
-  border-color: var(--primary);
-  color: var(--primary);
+  background: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.45);
 }
 
 .icon-btn:active {
@@ -210,71 +216,72 @@ img, canvas, svg {
 
 /* Main container */
 .app-main {
-  max-width: 1080px;
+  max-width: 960px;
   margin: 0 auto;
-  padding: 18px 16px 96px;
+  padding: 12px 12px 86px;
 }
 
 @media (min-width: 768px) {
   .app-main {
-    padding: 24px 20px 48px;
+    padding: 18px 16px 40px;
   }
 }
 
-/* Compact Trust Bar */
+/* Compact Trust Bar — Slim Flat Utility Strip */
 .trust-banner {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px 16px;
-  background: var(--primary-soft);
-  border: 1px solid color-mix(in srgb, var(--primary) 22%, var(--border));
-  border-radius: var(--radius-md);
-  padding: 10px 14px;
-  margin-bottom: 18px;
-  font-size: 0.82rem;
+  gap: 8px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--success);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  font-size: 0.78rem;
 }
 
 .trust-text {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   color: var(--text);
   font-weight: 500;
 }
 
 .trust-text svg {
-  color: var(--primary);
+  color: var(--success);
   flex-shrink: 0;
 }
 
 .install-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   background: var(--primary);
   color: var(--primary-ink);
   border: none;
-  border-radius: 999px;
-  padding: 6px 13px;
-  font-size: 0.78rem;
+  border-radius: 6px;
+  padding: 5px 11px;
+  font-size: 0.74rem;
   font-weight: 700;
-  transition: background 0.18s ease, transform 0.12s ease;
+  transition: background 0.15s ease;
 }
 
 .install-btn:hover {
   background: var(--primary-hover);
 }
 
-/* Desktop Tabs */
+/* Desktop Tabs — Clean Flat Underline Bar */
 .desktop-tabs {
   display: none;
-  gap: 6px;
-  margin-bottom: 20px;
-  background: var(--bg-subtle);
-  padding: 5px;
-  border-radius: var(--radius-md);
+  gap: 0;
+  margin-bottom: 14px;
+  background: var(--surface);
+  padding: 0;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border);
   overflow-x: auto;
 }
@@ -290,30 +297,31 @@ img, canvas, svg {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 10px 14px;
+  gap: 7px;
+  padding: 11px 12px;
   border: none;
-  border-radius: 10px;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
   background: transparent;
   color: var(--text-muted);
-  font-size: 0.88rem;
+  font-size: 0.84rem;
   font-weight: 700;
   white-space: nowrap;
-  transition: all 0.18s ease;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
 }
 
 .tab-btn:hover {
-  color: var(--text);
-  background: color-mix(in srgb, var(--surface) 55%, transparent);
+  color: var(--primary);
+  background: var(--bg);
 }
 
 .tab-btn.active {
-  background: var(--surface);
+  background: transparent;
   color: var(--primary);
-  box-shadow: var(--shadow-sm);
+  border-bottom-color: var(--primary);
 }
 
-/* Mobile Bottom Nav */
+/* Mobile Bottom Nav — Crisp Solid Android Bar */
 .mobile-nav {
   position: fixed;
   bottom: 0;
@@ -322,11 +330,9 @@ img, canvas, svg {
   z-index: 45;
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  background: color-mix(in srgb, var(--surface) 94%, transparent);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: var(--surface);
   border-top: 1px solid var(--border);
-  padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+  padding: 2px 0 calc(4px + env(safe-area-inset-bottom, 0px));
 }
 
 @media (min-width: 768px) {
@@ -340,26 +346,28 @@ img, canvas, svg {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3px;
+  gap: 2px;
   border: none;
+  border-top: 2px solid transparent;
   background: transparent;
   color: var(--text-muted);
-  padding: 6px 2px;
-  border-radius: 10px;
-  font-size: 0.68rem;
+  padding: 6px 2px 4px;
+  border-radius: 0;
+  font-size: 0.67rem;
   font-weight: 600;
-  transition: color 0.15s ease, background 0.15s ease;
+  transition: color 0.15s ease, border-color 0.15s ease;
 }
 
 .mobile-nav-btn.active {
   color: var(--primary);
-  background: var(--primary-soft);
+  background: transparent;
+  border-top-color: var(--primary);
 }
 
 /* Panels */
 .tool-panel {
   display: none;
-  animation: fadeUp 0.22s ease;
+  animation: fadeUp 0.18s ease;
 }
 
 .tool-panel.active {
@@ -369,7 +377,7 @@ img, canvas, svg {
 @keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(4px);
   }
   to {
     opacity: 1;
@@ -378,19 +386,19 @@ img, canvas, svg {
 }
 
 .panel-head {
-  margin-bottom: 16px;
+  margin-bottom: 10px;
 }
 
 .panel-head h2 {
-  margin: 0 0 4px;
-  font-size: 1.25rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  margin: 0 0 2px;
+  font-size: 1.06rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 .panel-head p {
   margin: 0;
-  font-size: 0.87rem;
+  font-size: 0.8rem;
   color: var(--text-muted);
 }
 
@@ -398,22 +406,22 @@ img, canvas, svg {
 .workspace-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 16px;
+  gap: 12px;
   align-items: start;
 }
 
 @media (min-width: 860px) {
   .workspace-grid {
     grid-template-columns: 1.1fr 0.9fr;
-    gap: 20px;
+    gap: 14px;
   }
 }
 
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 18px;
+  border-radius: var(--radius-md);
+  padding: 14px;
   box-shadow: var(--shadow-sm);
 }
 
