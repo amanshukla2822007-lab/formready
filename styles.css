@@ -1184,6 +1184,116 @@ input[type="range"] {
   line-height: 1.55;
 }
 
+/* UPI Support Card */
+.support-card {
+  margin-top: 16px;
+}
+
+.support-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.support-head h3 {
+  margin: 0 0 3px;
+  font-size: 0.94rem;
+  font-weight: 800;
+}
+
+.support-head p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.upi-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 10px;
+}
+
+.upi-chip {
+  min-width: 68px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: all 0.15s ease;
+}
+
+.upi-chip:hover {
+  border-color: var(--primary);
+}
+
+.upi-chip.active {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.support-actions {
+  margin-top: 4px;
+}
+
+.btn-upi {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 300px;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: var(--radius-sm);
+  background: var(--primary);
+  color: var(--primary-ink);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+  transition: background 0.16s ease, transform 0.12s ease;
+}
+
+.btn-upi:hover {
+  background: var(--primary-hover);
+}
+
+.btn-upi:active {
+  transform: scale(0.985);
+}
+
+.upi-hint {
+  margin: 12px 0 6px;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.upi-copy-row {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px 6px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.upi-copy-row code {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
 .hidden {
   display: none !important;
 }
