@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>FormReady — Offline Exam Photo, Signature, PDF &amp; Age Tool</title>
+  <meta name="description" content="100% offline &amp; private toolkit for SSC, UPSC, Railway, Banking, NEET, PAN &amp; Passport forms. Resize photo to exact KB, clean signature background, compress images to PDF, and calculate exact age." />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="FormReady" />
+  <meta property="og:title" content="FormReady — Exam Form Ready Toolkit" />
+  <meta property="og:description" content="Resize exam photos, clean signatures, compress PDFs &amp; check exact age — 100% offline on your phone." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="./icons/favicon.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <img class="brand-icon" src="./icons/icon-192.png" alt="FormReady app icon" width="38" height="38" />
+        <div>
+          <h1 class="brand-title">FormReady</h1>
+          <p class="brand-sub" data-i18n="tagline">Offline Photo, Sign, PDF &amp; Age Tool</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language switch">
+          <button id="langEnBtn" class="lang-btn active" type="button" data-lang="en">EN</button>
+          <button id="langHiBtn" class="lang-btn" type="button" data-lang="hi">हिंदी</button>
+        </div>
+        <button id="shareAppBtn" class="icon-btn" type="button" aria-label="Share FormReady">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+          </svg>
+          <span class="share-label" data-i18n="share">Share</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <section class="trust-banner" aria-label="Privacy and install">
+      <div class="trust-text">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+        <span data-i18n="privacyBanner">100% Private &amp; Offline — your photos never leave your phone.</span>
+      </div>
+      <button id="installAppBtn" class="install-btn hidden" type="button">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        <span data-i18n="installApp">Install App</span>
+      </button>
+    </section>
+
+    <nav class="desktop-tabs" aria-label="FormReady tools">
+      <button class="tab-btn active" type="button" data-tab="photo">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7 21v-1a5 5 0 0 1 10 0v1"/></svg>
+        <span data-i18n="tabPhoto">Photo Resizer</span>
+      </button>
+      <button class="tab-btn" type="button" data-tab="sign">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="M15 5l4 4"/></svg>
+        <span data-i18n="tabSign">Signature</span>
+      </button>
+      <button class="tab-btn" type="button" data-tab="pdf">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+        <span data-i18n="tabPdf">Image to PDF</span>
+      </button>
+      <button class="tab-btn" type="button" data-tab="age">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span data-i18n="tabAge">Age Calc</span>
+      </button>
+      <button class="tab-btn" type="button" data-tab="checklist">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span data-i18n="tabChecklist">Checklist</span>
+      </button>
+    </nav>
+
+    <!-- 1. PHOTO RESIZER -->
+    <section id="panel-photo" class="tool-panel active" aria-labelledby="heading-photo">
+      <div class="panel-head">
+        <h2 id="heading-photo" data-i18n="photoTitle">Passport Photo Resizer</h2>
+        <p data-i18n="photoSub">Resize to exact exam pixels &amp; KB limits, with optional Name &amp; Date strip.</p>
+      </div>
+
+      <div class="workspace-grid">
+        <div class="card">
+          <div class="card-title">
+            <span data-i18n="selectExamPreset">1. Choose Exam Preset</span>
+          </div>
+          <div id="photoPresets" class="preset-grid"></div>
+
+          <hr class="section-divider" />
+
+          <div class="card-title">
+            <span data-i18n="uploadPhoto">2. Upload Photo</span>
+            <button id="photoDemoBtn" class="btn-secondary" type="button" style="height:28px;font-size:0.72rem;" data-i18n="tryDemo">Try Sample</button>
+          </div>
+          <div class="dropzone" id="photoDropzone">
+            <input id="photoInput" type="file" accept="image/*" />
+            <div class="dropzone-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <p class="dropzone-title" data-i18n="dropPhoto">Tap to select photo or drag here</p>
+            <p class="dropzone-sub" data-i18n="supportedImg">JPG, PNG, WebP — processed on device</p>
+          </div>
+
+          <hr class="section-divider" />
+
+          <div class="field-grid cols-3">
+            <div class="field">
+              <label for="photoW" data-i18n="widthPx">Width (px)</label>
+              <input id="photoW" type="number" min="100" max="2000" value="413" />
+            </div>
+            <div class="field">
+              <label for="photoH" data-i18n="heightPx">Height (px)</label>
+              <input id="photoH" type="number" min="100" max="2400" value="531" />
+            </div>
+            <div class="field">
+              <label for="photoMinKb" data-i18n="minKb">Min KB</label>
+              <input id="photoMinKb" type="number" min="1" max="5000" value="20" />
+            </div>
+            <div class="field">
+              <label for="photoMaxKb" data-i18n="maxKb">Max KB</label>
+              <input id="photoMaxKb" type="number" min="5" max="5000" value="50" />
+            </div>
+            <div class="field">
+              <label for="photoBg" data-i18n="bgFill">Background</label>
+              <select id="photoBg">
+                <option value="#ffffff">White</option>
+                <option value="#e8f1fb">Light Blue</option>
+                <option value="#f1f5f9">Light Grey</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="slider-row" style="margin-top:12px;">
+            <div class="slider-row-head">
+              <label for="photoZoom" data-i18n="zoomLabel">Zoom &amp; Crop</label>
+              <span id="photoZoomVal" class="mono">100%</span>
+            </div>
+            <input id="photoZoom" type="range" min="100" max="220" value="100" />
+          </div>
+
+          <div class="field-grid" style="margin-top:8px;">
+            <div class="slider-row">
+              <div class="slider-row-head">
+                <label for="photoPanX" data-i18n="panX">Move Left/Right</label>
+                <span id="photoPanXVal" class="mono">0</span>
+              </div>
+              <input id="photoPanX" type="range" min="-50" max="50" value="0" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-row-head">
+                <label for="photoPanY" data-i18n="panY">Move Up/Down</label>
+                <span id="photoPanYVal" class="mono">0</span>
+              </div>
+              <input id="photoPanY" type="range" min="-50" max="50" value="0" />
+            </div>
+          </div>
+
+          <hr class="section-divider" />
+
+          <label class="toggle-row">
+            <span data-i18n="addNameDate">Add Name &amp; Date Strip (SSC / NEET / RRB)</span>
+            <input id="photoAddStrip" type="checkbox" />
+          </label>
+          <div id="photoStripFields" class="field-grid hidden" style="margin-top:10px;">
+            <div class="field">
+              <label for="photoName" data-i18n="candidateName">Candidate Name</label>
+              <input id="photoName" type="text" placeholder="RAHUL KUMAR" maxlength="32" />
+            </div>
+            <div class="field">
+              <label for="photoDate" data-i18n="dateOfPhoto">Date of Photo</label>
+              <input id="photoDate" type="date" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span data-i18n="livePreview">Live Preview</span>
+            <span id="photoStatus" class="status-badge neutral" data-i18n="waiting">Waiting</span>
+          </div>
+          <div class="preview-stage" id="photoPreviewStage">
+            <canvas id="photoCanvas" class="hidden"></canvas>
+            <p class="preview-empty" id="photoEmpty" data-i18n="photoEmpty">Upload a photo or tap "Try Sample" to see the resized result here.</p>
+          </div>
+          <div class="stat-row">
+            <div class="stat-box">
+              <div class="stat-label" data-i18n="original">Original</div>
+              <div class="stat-val" id="photoOrigSize">—</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label" data-i18n="output">Output</div>
+              <div class="stat-val" id="photoOutSize">—</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label" data-i18n="dimensions">Pixels</div>
+              <div class="stat-val" id="photoDims">413×531</div>
+            </div>
+          </div>
+          <button id="photoDownloadBtn" class="btn-primary" type="button" disabled>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span data-i18n="downloadJpg">Download JPG</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SIGNATURE RESIZER & CLEANER -->
+    <section id="panel-sign" class="tool-panel" aria-labelledby="heading-sign">
+      <div class="panel-head">
+        <h2 id="heading-sign" data-i18n="signTitle">Signature Resizer &amp; Cleaner</h2>
+        <p data-i18n="signSub">Turn phone-clicked grey paper into crisp white background &amp; exact KB.</p>
+      </div>
+
+      <div class="workspace-grid">
+        <div class="card">
+          <div class="card-title"><span data-i18n="selectExamPreset">1. Choose Exam Preset</span></div>
+          <div id="signPresets" class="preset-grid"></div>
+
+          <hr class="section-divider" />
+
+          <div class="card-title">
+            <span data-i18n="uploadSign">2. Upload Signature</span>
+            <button id="signDemoBtn" class="btn-secondary" type="button" style="height:28px;font-size:0.72rem;" data-i18n="tryDemo">Try Sample</button>
+          </div>
+          <div class="dropzone" id="signDropzone">
+            <input id="signInput" type="file" accept="image/*" />
+            <div class="dropzone-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+            </div>
+            <p class="dropzone-title" data-i18n="dropSign">Tap to select signature photo</p>
+            <p class="dropzone-sub" data-i18n="signTip">Best on plain white paper in good light</p>
+          </div>
+
+          <hr class="section-divider" />
+
+          <div class="field-grid cols-3">
+            <div class="field">
+              <label for="signW" data-i18n="widthPx">Width (px)</label>
+              <input id="signW" type="number" min="80" max="1500" value="280" />
+            </div>
+            <div class="field">
+              <label for="signH" data-i18n="heightPx">Height (px)</label>
+              <input id="signH" type="number" min="40" max="1000" value="120" />
+            </div>
+            <div class="field">
+              <label for="signMinKb" data-i18n="minKb">Min KB</label>
+              <input id="signMinKb" type="number" min="1" max="2000" value="10" />
+            </div>
+            <div class="field">
+              <label for="signMaxKb" data-i18n="maxKb">Max KB</label>
+              <input id="signMaxKb" type="number" min="3" max="2000" value="20" />
+            </div>
+            <div class="field">
+              <label for="signInk" data-i18n="inkColor">Ink Color</label>
+              <select id="signInk">
+                <option value="black">Black Ink</option>
+                <option value="blue">Dark Blue Ink</option>
+                <option value="original">Original Color</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="margin-top:12px;">
+            <label class="toggle-row">
+              <span data-i18n="cleanBgToggle">Clean White Background (Remove Shadows)</span>
+              <input id="signClean" type="checkbox" checked />
+            </label>
+          </div>
+
+          <div class="slider-row" style="margin-top:10px;">
+            <div class="slider-row-head">
+              <label for="signThreshold" data-i18n="cleanStrength">Cleaning Strength</label>
+              <span id="signThresholdVal" class="mono">168</span>
+            </div>
+            <input id="signThreshold" type="range" min="90" max="235" value="168" />
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span data-i18n="livePreview">Live Preview</span>
+            <span id="signStatus" class="status-badge neutral" data-i18n="waiting">Waiting</span>
+          </div>
+          <div class="preview-stage" id="signPreviewStage">
+            <canvas id="signCanvas" class="hidden"></canvas>
+            <p class="preview-empty" id="signEmpty" data-i18n="signEmpty">Upload a signature or tap "Try Sample" to clean and resize it.</p>
+          </div>
+          <div class="stat-row">
+            <div class="stat-box">
+              <div class="stat-label" data-i18n="original">Original</div>
+              <div class="stat-val" id="signOrigSize">—</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label" data-i18n="output">Output</div>
+              <div class="stat-val" id="signOutSize">—</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label" data-i18n="dimensions">Pixels</div>
+              <div class="stat-val" id="signDims">280×120</div>
+            </div>
+          </div>
+          <button id="signDownloadBtn" class="btn-primary" type="button" disabled>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span data-i18n="downloadJpg">Download JPG</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. IMAGE TO PDF & COMPRESSOR -->
+    <section id="panel-pdf" class="tool-panel" aria-labelledby="heading-pdf">
+      <div class="panel-head">
+        <h2 id="heading-pdf" data-i18n="pdfTitle">Image to PDF &amp; Compressor</h2>
+        <p data-i18n="pdfSub">Combine marksheets &amp; certificates into a single PDF under your exact KB limit.</p>
+      </div>
+
+      <div class="workspace-grid">
+        <div class="card">
+          <div class="card-title">
+            <span data-i18n="addPages">1. Add Document Images</span>
+            <button id="pdfClearBtn" class="btn-secondary hidden" type="button" style="height:28px;font-size:0.72rem;" data-i18n="clearAll">Clear All</button>
+          </div>
+          <div class="dropzone" id="pdfDropzone">
+            <input id="pdfInput" type="file" accept="image/*" multiple />
+            <div class="dropzone-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+            </div>
+            <p class="dropzone-title" data-i18n="dropPdf">Tap to add 1 or more images</p>
+            <p class="dropzone-sub" data-i18n="pdfTip">10th, 12th marksheet, Aadhaar, caste certificate, etc.</p>
+          </div>
+
+          <div id="pdfList" class="pdf-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span data-i18n="pdfSettings">2. PDF Settings &amp; Target Size</span>
+            <span id="pdfStatus" class="status-badge neutral" data-i18n="waiting">Waiting</span>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="pdfTargetKb" data-i18n="maxPdfSize">Max PDF Size (KB)</label>
+              <select id="pdfTargetKb">
+                <option value="100">100 KB</option>
+                <option value="200" selected>200 KB</option>
+                <option value="300">300 KB</option>
+                <option value="500">500 KB</option>
+                <option value="1024">1 MB (1024 KB)</option>
+                <option value="2048">2 MB (2048 KB)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pdfPageSize" data-i18n="pageSize">Page Size</label>
+              <select id="pdfPageSize">
+                <option value="a4" selected>A4 Standard</option>
+                <option value="fit">Fit to Image</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pdfMargin" data-i18n="pageMargin">Margin</label>
+              <select id="pdfMargin">
+                <option value="18" selected>Small Border</option>
+                <option value="0">No Border</option>
+                <option value="32">Wide Border</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pdfFileName" data-i18n="fileName">File Name</label>
+              <input id="pdfFileName" type="text" value="FormReady_Documents" maxlength="60" />
+            </div>
+          </div>
+
+          <div style="margin-top:12px;">
+            <label class="toggle-row">
+              <span data-i18n="grayscalePdf">Black &amp; White (Smaller PDF)</span>
+              <input id="pdfGray" type="checkbox" />
+            </label>
+          </div>
+
+          <div class="stat-row">
+            <div class="stat-box">
+              <div class="stat-label" data-i18n="pages">Pages</div>
+              <div class="stat-val" id="pdfPages">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label" data-i18n="origTotal">Original</div>
+              <div class="stat-val" id="pdfOrigSize">—</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label" data-i18n="finalPdf">PDF Size</div>
+              <div class="stat-val" id="pdfOutSize">—</div>
+            </div>
+          </div>
+
+          <button id="pdfBuildBtn" class="btn-primary" type="button" disabled>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span data-i18n="buildDownloadPdf">Create &amp; Download PDF</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. AGE CALCULATOR -->
+    <section id="panel-age" class="tool-panel" aria-labelledby="heading-age">
+      <div class="panel-head">
+        <h2 id="heading-age" data-i18n="ageTitle">Exam Age &amp; Eligibility Calculator</h2>
+        <p data-i18n="ageSub">Check exact years, months, days on any exam cutoff date with category relaxation.</p>
+      </div>
+
+      <div class="workspace-grid">
+        <div class="card">
+          <div class="field-grid">
+            <div class="field">
+              <label for="ageDob" data-i18n="dob">Date of Birth</label>
+              <input id="ageDob" type="date" value="2002-05-15" />
+            </div>
+            <div class="field">
+              <label for="ageAsOn" data-i18n="cutoffDate">Age as on (Cutoff Date)</label>
+              <input id="ageAsOn" type="date" />
+            </div>
+          </div>
+
+          <div class="btn-row" aria-label="Quick cutoff date presets">
+            <button class="btn-secondary cutoff-chip" type="button" data-date="2026-08-01">01 Aug 2026</button>
+            <button class="btn-secondary cutoff-chip" type="button" data-date="2027-01-01">01 Jan 2027</button>
+            <button class="btn-secondary cutoff-chip" type="button" data-date="2027-04-01">01 Apr 2027</button>
+            <button class="btn-secondary cutoff-chip" type="button" data-date="today" data-i18n="today">Today</button>
+          </div>
+
+          <hr class="section-divider" />
+
+          <div class="card-title"><span data-i18n="eligOptional">Check Exam Eligibility (Optional)</span></div>
+          <div class="field-grid cols-3">
+            <div class="field">
+              <label for="ageMin" data-i18n="minAge">Min Age</label>
+              <input id="ageMin" type="number" min="10" max="60" value="18" />
+            </div>
+            <div class="field">
+              <label for="ageMax" data-i18n="maxAge">Max Age (UR)</label>
+              <input id="ageMax" type="number" min="15" max="70" value="27" />
+            </div>
+            <div class="field">
+              <label for="ageCategory" data-i18n="category">Category</label>
+              <select id="ageCategory">
+                <option value="0">General / UR (+0 yr)</option>
+                <option value="0">EWS (+0 yr)</option>
+                <option value="3">OBC-NCL (+3 yrs)</option>
+                <option value="5">SC / ST (+5 yrs)</option>
+                <option value="10">PwBD (+10 yrs)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span data-i18n="exactAge">Exact Age Result</span>
+            <button id="copyAgeBtn" class="btn-secondary" type="button" style="height:28px;font-size:0.72rem;" data-i18n="copyResult">Copy</button>
+          </div>
+          <div class="age-hero">
+            <div class="age-triplet">
+              <div>
+                <div class="age-num" id="ageYears">—</div>
+                <div class="age-unit" data-i18n="years">Years</div>
+              </div>
+              <div>
+                <div class="age-num" id="ageMonths">—</div>
+                <div class="age-unit" data-i18n="months">Months</div>
+              </div>
+              <div>
+                <div class="age-num" id="ageDays">—</div>
+                <div class="age-unit" data-i18n="days">Days</div>
+              </div>
+            </div>
+            <p id="ageSummary" style="margin:0;font-size:0.82rem;color:var(--text-muted);"></p>
+          </div>
+
+          <div id="ageEligBox" class="elig-box ok"></div>
+
+          <div class="stat-row">
+            <div class="stat-box">
+              <div class="stat-label" data-i18n="totalMonths">Months</div>
+              <div class="stat-val" id="ageTotMonths">—</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label" data-i18n="totalDays">Total Days</div>
+              <div class="stat-val" id="ageTotDays">—</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label" data-i18n="nextBday">Next B'day</div>
+              <div class="stat-val" id="ageNextBday">—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FORM CHECKLIST -->
+    <section id="panel-checklist" class="tool-panel" aria-labelledby="heading-checklist">
+      <div class="panel-head">
+        <h2 id="heading-checklist" data-i18n="checkTitle">Form Day Document Checklist</h2>
+        <p data-i18n="checkSub">Saved automatically on your phone so you never miss a file while filling forms.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span id="checkProgressLabel">0 / 9 Ready</span>
+          <button id="checkResetBtn" class="btn-secondary" type="button" style="height:28px;font-size:0.72rem;" data-i18n="resetList">Reset</button>
+        </div>
+        <div class="progress-track">
+          <div id="checkProgressFill" class="progress-fill" style="width:0%"></div>
+        </div>
+        <div id="checklistItems" class="checklist-items"></div>
+      </div>
+    </section>
+
+    <div id="monetizationArea" class="hidden" aria-label="Resources and sponsors"></div>
+
+    <p class="footer-note" data-i18n="footerNote">FormReady works completely offline inside your browser. Always double-check final dimensions against your official exam notification.</p>
+    <p class="footer-links">
+      <a href="./privacy.html">Privacy Policy</a>
+      <span aria-hidden="true">·</span>
+      <span>100% On-Device</span>
+      <span aria-hidden="true">·</span>
+      <span>FormReady v1.1</span>
+    </p>
+  </main>
+
+  <nav class="mobile-nav" aria-label="Bottom navigation">
+    <button class="mobile-nav-btn active" type="button" data-tab="photo">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7 21v-1a5 5 0 0 1 10 0v1"/></svg>
+      <span data-i18n="navPhoto">Photo</span>
+    </button>
+    <button class="mobile-nav-btn" type="button" data-tab="sign">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+      <span data-i18n="navSign">Sign</span>
+    </button>
+    <button class="mobile-nav-btn" type="button" data-tab="pdf">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      <span data-i18n="navPdf">PDF</span>
+    </button>
+    <button class="mobile-nav-btn" type="button" data-tab="age">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span data-i18n="navAge">Age</span>
+    </button>
+    <button class="mobile-nav-btn" type="button" data-tab="checklist">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span data-i18n="navList">List</span>
+    </button>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./monetization.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+{
+  "name": "FormReady — Exam Photo, Sign, PDF & Age Tool",
+  "short_name": "FormReady",
+  "description": "100% offline, private toolkit to resize exam photos, clean signatures, compress PDFs, and calculate exact age for SSC, UPSC, Railway, Banking, NEET, PAN & Passport forms.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f4f6f8",
+  "theme_color": "#0f766e",
+  "categories": ["utilities", "education", "productivity"],
+  "lang": "en-IN",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Photo Resizer",
+      "short_name": "Photo",
+      "url": "./index.html#photo"
+    },
+    {
+      "name": "Signature Cleaner",
+      "short_name": "Signature",
+      "url": "./index.html#sign"
+    },
+    {
+      "name": "Image to PDF",
+      "short_name": "PDF",
+      "url": "./index.html#pdf"
+    },
+    {
+      "name": "Age Calculator",
+      "short_name": "Age",
+      "url": "./index.html#age"
+    }
+  ]
+}

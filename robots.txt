@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://amanshukla2822007-lab.github.io/formready/sitemap.xml
